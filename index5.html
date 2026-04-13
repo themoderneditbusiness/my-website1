@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>THE MODERN EDIT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+color:white;
+background:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539') center/cover fixed;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.85);
+z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+flex-wrap:wrap;
+}
+
+.logo{
+font-family:'Playfair Display';
+font-size:26px;
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.cart{
+background:white;
+color:black;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:100px 20px;
+}
+.hero h1{font-size:56px;}
+
+/* TABS */
+.tabs{
+display:flex;
+justify-content:center;
+}
+
+.tab{
+padding:12px 30px;
+margin:10px;
+cursor:pointer;
+border-radius:10px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.tab.active{
+background:linear-gradient(45deg,#c8a96a,#8f7744);
+color:black;
+}
+
+/* PRODUCT VIEW */
+.product-view{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.92);
+backdrop-filter:blur(20px);
+display:none;
+z-index:99999;
+overflow:auto;
+}
+.product-view.show{display:block;}
+
+.close-view{
+position:fixed;
+top:20px;
+right:20px;
+width:50px;
+height:50px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+cursor:pointer;
+background:rgba(0,0,0,0.8);
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.3);
+z-index:100000;
+color:white;
+}
+
+.product-slider{
+display:flex;
+gap:40px;
+padding:120px 40px;
+overflow-x:auto;
+}
+
+.product-card{
+min-width:320px;
+background:rgba(255,255,255,0.05);
+border-radius:18px;
+padding:18px;
+text-align:center;
+}
+
+.product-card img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.add-btn{
+margin-top:12px;
+padding:12px;
+width:100%;
+background:linear-gradient(135deg,#c8a96a,#8f7744);
+border:none;
+border-radius:12px;
+cursor:pointer;
+color:black;
+}
+
+/* CART PAGE */
+#cartPage{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.96);
+display:none;
+z-index:999999;
+overflow:auto;
+}
+#cartPage.show{display:block;}
+
+.cart-item{
+max-width:700px;
+margin:15px auto;
+display:flex;
+gap:15px;
+align-items:center;
+background:rgba(255,255,255,0.08);
+padding:15px;
+border-radius:14px;
+}
+
+.cart-item img{
+width:90px;
+height:90px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.cart-info{flex:1;}
+.cart-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.cart-actions button{padding:8px 12px;font-size:12px;width:auto;}
+
+/* PRODUCT PAGE */
+.product-page{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.96);
+display:none;
+z-index:999999;
+overflow:auto;
+}
+.product-page.show{display:block;}
+
+.product-detail{
+max-width:800px;
+margin:80px auto;
+padding:20px;
+text-align:center;
+}
+
+.product-detail img{
+width:100%;
+max-height:450px;
+object-fit:cover;
+border-radius:18px;
+margin-bottom:20px;
+}
+
+/* FOOTER */
+.footer{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+text-align:center;
+padding:10px;
+background:rgba(0,0,0,0.7);
+font-size:12px;
+}
+
+/* TOAST */
+#toast{
+position:fixed;
+bottom:90px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(0,0,0,0.85);
+color:white;
+padding:12px 18px;
+border-radius:12px;
+opacity:0;
+transition:0.3s;
+z-index:9999999;
+}
+#toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(-10px);
+}
+
+/* WHATSAPP */
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+z-index:999999;
+}
+
+.whatsapp-float img{
+width:35px;
+height:35px;
+}
+
+@media(max-width:768px){
+.hero h1{font-size:32px;}
+.product-slider{padding:80px 20px;}
+.tab{padding:10px 15px;}
+.navbar{flex-direction:column;gap:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">THE MODERN EDIT</div>
+
+<div class="nav-right">
+<div class="cart" onclick="openCart()">
+Cart (<span id="cart-count">0</span>)
+</div>
+</div>
+</div>
+
+<div class="hero">
+<h1>Luxury Fragrance Collection</h1>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="showProducts('perfume',this)">Perfume</div>
+<div class="tab" onclick="showProducts('attar',this)">Attar</div>
+<div class="tab" onclick="showProducts('agarbatti',this)">Agarbatti</div>
+</div>
+
+<div class="product-view" id="productView">
+<div class="close-view" onclick="closeProducts()">✕</div>
+<div class="product-slider" id="productSlider"></div>
+</div>
+
+<div class="product-page" id="productPage">
+<div class="close-view" onclick="closeProductPage()">←</div>
+<div class="product-detail" id="productDetail"></div>
+</div>
+
+<div id="cartPage">
+<div class="close-view" onclick="closeCart()">✕</div>
+<div id="cartItems"></div>
+</div>
+
+<div id="toast"></div>
+
+<div class="footer">© THE MODERN EDIT 2026</div>
+
+<a href="https://wa.me/919119429223" target="_blank" class="whatsapp-float">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+</a>
+
+<script>
+
+const DATA = {
+perfume:[
+{name:"Midnight Oud", price:999, img:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80", smell:"Woody Oud"},
+{name:"Royal Night", price:1299, img:"https://via.placeholder.com/300", smell:"Amber Musk"}
+],
+attar:[
+{name:"Royal Attar", price:499, img:"https://via.placeholder.com/300", smell:"Floral Musk"}
+],
+agarbatti:[
+{name:"Temple Essence", price:199, img:"https://via.placeholder.com/300", smell:"Sandalwood"}
+]
+};
+
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+function saveCart(){
+localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function showToast(msg){
+const t=document.getElementById("toast");
+t.innerText=msg;
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+function renderProducts(cat){
+const slider = document.getElementById("productSlider");
+slider.innerHTML = "";
+
+DATA[cat].forEach((p,i)=>{
+slider.innerHTML += `
+<div class="product-card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button class="add-btn" onclick="quickAdd('${cat}',${i})">Add</button>
+<button class="add-btn" onclick="openProduct('${cat}',${i})">View</button>
+</div>`;
+});
+}
+
+function showProducts(cat, el){
+renderProducts(cat);
+document.getElementById("productView").classList.add("show");
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+el.classList.add("active");
+}
+
+function addToCart(item, qty){
+qty = parseInt(qty);
+if(isNaN(qty) || qty<=0) return showToast("Invalid quantity");
+
+let found = cart.find(p => p.name === item.name);
+
+if(found) found.qty += qty;
+else cart.push({...item, qty});
+
+saveCart();
+updateCart();
+showToast("Added ✔");
+}
+
+function quickAdd(cat,i){
+let q = parseInt(prompt("Qty",1));
+addToCart(DATA[cat][i], q);
+}
+
+/* ✅ UPGRADED PRODUCT PAGE */
+function openProduct(cat,i){
+
+document.getElementById("productView").classList.remove("show");
+document.getElementById("cartPage").classList.remove("show");
+
+const p = DATA[cat][i];
+
+document.getElementById("productDetail").innerHTML = `
+<img src="${p.img}">
+
+<div style="text-align:left;max-width:600px;margin:0 auto;padding:10px">
+
+<h1 style="margin-bottom:10px">${p.name}</h1>
+
+<p style="opacity:0.8;font-size:14px;margin-bottom:15px">
+<strong>Fragrance Type:</strong> ${p.smell}
+</p>
+
+<hr style="opacity:0.2">
+
+<h2 style="margin:15px 0">₹${p.price}</h2>
+
+<div style="margin-bottom:15px">
+<strong>Description:</strong>
+<p style="opacity:0.8;line-height:1.6">
+This is a premium luxury fragrance crafted for long-lasting aroma and rich scent experience. Perfect for daily wear and special occasions.
+</p>
+</div>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+
+<button class="add-btn" onclick="quickAdd('${cat}',${i})">
+Add to Cart
+</button>
+
+<button class="add-btn" onclick="closeProductPage()">
+Back
+</button>
+
+</div>
+
+</div>
+`;
+
+document.getElementById("productPage").classList.add("show");
+}
+
+function closeProducts(){ document.getElementById("productView").classList.remove("show"); }
+function closeProductPage(){ document.getElementById("productPage").classList.remove("show"); }
+function closeCart(){ document.getElementById("cartPage").classList.remove("show"); }
+
+function openCart(){
+renderCart();
+document.getElementById("cartPage").classList.add("show");
+}
+
+function renderCart(){
+let html="";
+
+if(cart.length===0){
+html="<h2 style='text-align:center'>Cart Empty</h2>";
+}
+
+cart.forEach((p,i)=>{
+html += `
+<div class="cart-item">
+<img src="${p.img}">
+<div class="cart-info">
+<h3>${p.name}</h3>
+<p>₹${p.price} x ${p.qty}</p>
+<p>Total: ₹${p.price * p.qty}</p>
+
+<div class="cart-actions">
+<button class="add-btn" onclick="changeQty(${i},1)">+</button>
+<button class="add-btn" onclick="changeQty(${i},-1)">-</button>
+<button class="add-btn" onclick="removeItem(${i})">Remove</button>
+</div>
+</div>
+</div>`;
+});
+
+html += `<h2 style="text-align:center">Grand Total: ₹${cartTotal()}</h2>
+<button class="add-btn" onclick="checkout()">Checkout on WhatsApp</button>`;
+
+document.getElementById("cartItems").innerHTML = html;
+}
+
+function cartTotal(){
+return cart.reduce((s,p)=>s+(p.price*p.qty),0);
+}
+
+function changeQty(i,v){
+cart[i].qty += v;
+if(cart[i].qty<=0) cart.splice(i,1);
+saveCart();
+updateCart();
+renderCart();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+saveCart();
+updateCart();
+renderCart();
+}
+
+function updateCart(){
+document.getElementById("cart-count").innerText =
+cart.reduce((a,b)=>a+b.qty,0);
+}
+
+function checkout(){
+if(cart.length===0) return;
+
+let msg="Order from THE MODERN EDIT:%0A";
+
+cart.forEach(p=>{
+msg += `${p.name} x ${p.qty} = ₹${p.price*p.qty}%0A`;
+});
+
+msg += `%0ATotal: ₹${cartTotal()}`;
+
+window.open(`https://wa.me/919119429223?text=${msg}`);
+}
+
+window.onload = ()=>{
+updateCart();
+renderProducts('perfume');
+};
+
+</script>
+
+</body>
+</html>
